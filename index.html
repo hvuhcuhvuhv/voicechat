@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحويل الصوت إلى نص - Voice to Text</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+                </svg>
+                تحويل الصوت إلى نص
+            </h1>
+            <p class="subtitle">تحدث بوضوح وسيتم تحويل كلامك إلى نص مكتوب</p>
+        </header>
+
+        <!-- Control Panel -->
+        <div class="control-panel">
+            <div class="language-selector">
+                <label for="language">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                    </svg>
+                    اللغة:
+                </label>
+                <select id="language" class="language-select">
+                    <option value="ar-SA">العربية (السعودية)</option>
+                    <option value="ar-EG">العربية (مصر)</option>
+                    <option value="ar-AE">العربية (الإمارات)</option>
+                    <option value="en-US">English (US)</option>
+                    <option value="en-GB">English (UK)</option>
+                    <option value="fr-FR">Français</option>
+                    <option value="de-DE">Deutsch</option>
+                    <option value="es-ES">Español</option>
+                </select>
+            </div>
+
+            <div class="settings">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="continuous" checked>
+                    <span>تسجيل مستمر</span>
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="interimResults" checked>
+                    <span>عرض النتائج الفورية</span>
+                </label>
+            </div>
+
+            <!-- Voice Settings -->
+            <div class="voice-settings">
+                <h3 class="voice-settings-title">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                    إعدادات الصوت (للتشغيل)
+                </h3>
+                <div class="voice-info-box">
+                    <div class="info-icon">ℹ️</div>
+                    <div class="info-content">
+                        <strong>لإضافة أصوات عربية:</strong>
+                        <ol>
+                            <li>افتح <strong>إعدادات Windows</strong> → <strong>الوقت واللغة</strong> → <strong>اللغة والمنطقة</strong></li>
+                            <li>اضغط على <strong>إضافة لغة</strong> واختر <strong>العربية (السعودية)</strong></li>
+                            <li>ثم اذهب إلى <strong>خيارات اللغة</strong> → <strong>تحويل النص إلى كلام</strong></li>
+                            <li>قم بتحميل حزمة الصوت العربي (Microsoft Hoda أو Naayf)</li>
+                            <li>أعد تشغيل المتصفح</li>
+                        </ol>
+                        <p class="tip">💡 الأصوات المتاحة تعتمد على نظام التشغيل</p>
+                    </div>
+                </div>
+                
+                <div class="voice-controls">
+                    <div class="voice-control full-width">
+                        <label for="voiceSelect">
+                            صوت القراءة: 
+                            <span id="voiceCount" class="voice-count"></span>
+                        </label>
+                        <select id="voiceSelect" class="voice-select">
+                            <option value="">جاري التحميل...</option>
+                        </select>
+                    </div>
+                    <div class="voice-control">
+                        <label for="rateControl">
+                            السرعة: <span id="rateValue">1.0</span>
+                        </label>
+                        <input type="range" id="rateControl" class="slider" min="0.5" max="2" step="0.1" value="1">
+                    </div>
+                    <div class="voice-control">
+                        <label for="pitchControl">
+                            النبرة: <span id="pitchValue">1.0</span>
+                        </label>
+                        <input type="range" id="pitchControl" class="slider" min="0.5" max="2" step="0.1" value="1">
+                    </div>
+                    <div class="voice-control">
+                        <label for="volumeControl">
+                            الصوت: <span id="volumeValue">100%</span>
+                        </label>
+                        <input type="range" id="volumeControl" class="slider" min="0" max="1" step="0.1" value="1">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Microphone Button -->
+        <div class="mic-container">
+            <button id="micButton" class="mic-button" aria-label="ابدأ التسجيل">
+                <svg class="mic-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
+                    <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                </svg>
+            </button>
+            <div class="status-indicator">
+                <div class="pulse-ring"></div>
+            </div>
+            <p class="mic-status">انقر للبدء</p>
+        </div>
+
+        <!-- Text Output Area -->
+        <div class="output-container">
+            <div class="output-header">
+                <h2>النص المكتوب</h2>
+                <div class="output-controls">
+                    <button id="playButton" class="control-btn play-btn" title="تشغيل النص (قراءة بالصوت)">
+                        <svg class="icon play-icon" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <svg class="icon pause-icon" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+                            <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z"/>
+                        </svg>
+                        <span class="play-text">تشغيل</span>
+                    </button>
+                    <button id="copyButton" class="control-btn" title="نسخ النص">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                        </svg>
+                        نسخ
+                    </button>
+                    <button id="downloadButton" class="control-btn" title="تحميل النص">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        تحميل
+                    </button>
+                    <button id="clearButton" class="control-btn danger" title="مسح النص">
+                        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                        مسح
+                    </button>
+                </div>
+            </div>
+            <div class="output-content">
+                <div id="interimText" class="interim-text"></div>
+                <div id="finalText" class="final-text" contenteditable="true" data-placeholder="سيظهر النص هنا..."></div>
+            </div>
+            <div class="stats">
+                <span class="stat-item">
+                    <svg class="icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    الكلمات: <span id="wordCount">0</span>
+                </span>
+                <span class="stat-item">
+                    <svg class="icon-small" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+                    </svg>
+                    الأحرف: <span id="charCount">0</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

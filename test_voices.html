@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار الأصوات المتاحة - Voice Test</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #6366f1;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .info {
+            background: #e0e7ff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #6366f1;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-box {
+            background: #f3f4f6;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #6366f1;
+        }
+        
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        
+        .voice-list {
+            display: grid;
+            gap: 10px;
+        }
+        
+        .voice-item {
+            background: #f9fafb;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #e5e7eb;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .voice-item:hover {
+            border-color: #6366f1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+        }
+        
+        .voice-item.arabic {
+            border-color: #10b981;
+            background: #f0fdf4;
+        }
+        
+        .voice-info {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .voice-name {
+            font-weight: bold;
+            color: #1f2937;
+            font-size: 1.1rem;
+        }
+        
+        .voice-details {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+        
+        .voice-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 0.75rem;
+            margin-left: 5px;
+        }
+        
+        .badge-local {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .badge-cloud {
+            background: #fce7f3;
+            color: #be185d;
+        }
+        
+        .badge-arabic {
+            background: #d1fae5;
+            color: #065f46;
+            font-weight: bold;
+        }
+        
+        .test-btn {
+            background: #6366f1;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .test-btn:hover {
+            background: #4f46e5;
+            transform: scale(1.05);
+        }
+        
+        .test-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #6b7280;
+        }
+        
+        .empty-state h2 {
+            color: #ef4444;
+            margin-bottom: 10px;
+        }
+        
+        .reload-btn {
+            margin-top: 20px;
+            background: #10b981;
+        }
+        
+        .reload-btn:hover {
+            background: #059669;
+        }
+        
+        @media (max-width: 768px) {
+            .voice-item {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎤 اختبار الأصوات المتاحة على نظامك</h1>
+        
+        <div class="info">
+            <strong>📌 ملاحظة:</strong> هذه الصفحة تعرض جميع الأصوات المثبتة على نظامك. 
+            إذا لم تجد أصوات عربية، راجع ملف <code>دليل_الأصوات_العربية.md</code>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-box">
+                <div class="stat-number" id="totalVoices">0</div>
+                <div class="stat-label">إجمالي الأصوات</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="arabicVoices">0</div>
+                <div class="stat-label">أصوات عربية</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="englishVoices">0</div>
+                <div class="stat-label">أصوات إنجليزية</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-number" id="otherVoices">0</div>
+                <div class="stat-label">أصوات أخرى</div>
+            </div>
+        </div>
+        
+        <button class="test-btn reload-btn" onclick="loadVoices()" style="display: block; margin: 0 auto 20px;">
+            🔄 إعادة تحميل الأصوات
+        </button>
+        
+        <div id="voiceList"></div>
+    </div>
+    
+    <script>
+        let synth = window.speechSynthesis;
+        let voices = [];
+        let currentUtterance = null;
+        
+        function loadVoices() {
+            voices = synth.getVoices();
+            console.log('Loaded voices:', voices.length);
+            
+            if (voices.length === 0) {
+                document.getElementById('voiceList').innerHTML = `
+                    <div class="empty-state">
+                        <h2>⚠️ لم يتم العثور على أصوات</h2>
+                        <p>يرجى الانتظار قليلاً ثم الضغط على "إعادة تحميل الأصوات"</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            displayVoices();
+        }
+        
+        function displayVoices() {
+            const arabicVoices = voices.filter(v => v.lang.startsWith('ar'));
+            const englishVoices = voices.filter(v => v.lang.startsWith('en'));
+            const otherVoices = voices.filter(v => !v.lang.startsWith('ar') && !v.lang.startsWith('en'));
+            
+            // Update stats
+            document.getElementById('totalVoices').textContent = voices.length;
+            document.getElementById('arabicVoices').textContent = arabicVoices.length;
+            document.getElementById('englishVoices').textContent = englishVoices.length;
+            document.getElementById('otherVoices').textContent = otherVoices.length;
+            
+            // Display voice list
+            let html = '';
+            
+            if (arabicVoices.length > 0) {
+                html += '<h2 style="color: #10b981; margin: 20px 0 10px;">🇸🇦 أصوات عربية (Arabic Voices)</h2>';
+                arabicVoices.forEach((voice, index) => {
+                    html += createVoiceItem(voice, index, true);
+                });
+            }
+            
+            if (englishVoices.length > 0) {
+                html += '<h2 style="color: #6366f1; margin: 20px 0 10px;">🇬🇧 أصوات إنجليزية (English Voices)</h2>';
+                englishVoices.forEach((voice, index) => {
+                    html += createVoiceItem(voice, index, false);
+                });
+            }
+            
+            if (otherVoices.length > 0) {
+                html += '<h2 style="color: #6b7280; margin: 20px 0 10px;">🌍 أصوات أخرى (Other Voices)</h2>';
+                otherVoices.forEach((voice, index) => {
+                    html += createVoiceItem(voice, index, false);
+                });
+            }
+            
+            document.getElementById('voiceList').innerHTML = html;
+            
+            // Log to console
+            console.log('📊 Voice Statistics:');
+            console.log('Total:', voices.length);
+            console.log('Arabic:', arabicVoices.length);
+            console.log('English:', englishVoices.length);
+            console.log('Other:', otherVoices.length);
+            
+            if (arabicVoices.length > 0) {
+                console.log('\n🇸🇦 Arabic Voices:');
+                arabicVoices.forEach(v => {
+                    console.log(`  - ${v.name} (${v.lang}) [${v.localService ? 'Local' : 'Cloud'}]`);
+                });
+            }
+        }
+        
+        function createVoiceItem(voice, index, isArabic) {
+            const localBadge = voice.localService ? 
+                '<span class="voice-badge badge-local">📱 محلي</span>' : 
+                '<span class="voice-badge badge-cloud">☁️ سحابي</span>';
+            
+            const arabicBadge = isArabic ? '<span class="voice-badge badge-arabic">عربي</span>' : '';
+            
+            const testText = isArabic ? 
+                'مرحباً، هذا اختبار للصوت العربي. كيف حالك اليوم؟' : 
+                'Hello, this is a voice test. How are you today?';
+            
+            return `
+                <div class="voice-item ${isArabic ? 'arabic' : ''}">
+                    <div class="voice-info">
+                        <div class="voice-name">${voice.name}</div>
+                        <div class="voice-details">
+                            اللغة: ${voice.lang} | 
+                            ${voice.default ? '⭐ افتراضي | ' : ''}
+                            ${arabicBadge}
+                            ${localBadge}
+                        </div>
+                    </div>
+                    <button class="test-btn" onclick="testVoice(${voices.indexOf(voice)}, '${testText}')">
+                        🔊 اختبار
+                    </button>
+                </div>
+            `;
+        }
+        
+        function testVoice(voiceIndex, text) {
+            // Stop any ongoing speech
+            if (currentUtterance) {
+                synth.cancel();
+            }
+            
+            // Create new utterance
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            currentUtterance.voice = voices[voiceIndex];
+            currentUtterance.rate = 1.0;
+            currentUtterance.pitch = 1.0;
+            currentUtterance.volume = 1.0;
+            
+            currentUtterance.onstart = () => {
+                console.log('🔊 Playing:', voices[voiceIndex].name);
+            };
+            
+            currentUtterance.onend = () => {
+                console.log('✓ Finished playing');
+                currentUtterance = null;
+            };
+            
+            currentUtterance.onerror = (e) => {
+                console.error('❌ Error:', e);
+                currentUtterance = null;
+            };
+            
+            // Speak
+            synth.speak(currentUtterance);
+        }
+        
+        // Initial load
+        loadVoices();
+        
+        // Chrome loads voices asynchronously
+        if (synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = loadVoices;
+        }
+        
+        // Also try loading after a short delay
+        setTimeout(loadVoices, 500);
+        setTimeout(loadVoices, 1000);
+    </script>
+</body>
+</html>
+
